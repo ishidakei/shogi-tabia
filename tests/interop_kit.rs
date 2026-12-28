@@ -15,7 +15,7 @@
 
 mod common;
 
-use tabia_shogi_server::Startup;
+use shogi_tabia::Startup;
 
 use common::interop::{
     COLLECTION, INTEROP_MINIMUM_PLIES, LONG, SHORT, collection, config, entry, setup_len,

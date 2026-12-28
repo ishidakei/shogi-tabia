@@ -1,4 +1,4 @@
-# tabia-shogi-server
+# shogi-tabia
 
 CSA プロトコルで対局する将棋サーバーです。
 指定局面集を使える floodgate 互換サーバーです。[shogi-server](https://github.com/shogi-server/shogi-server) とおおむね同等で、開始局面に平手だけでなく運用者が決めた局面を使える点が異なります。指定局面として、互角局面集を設定できます。
@@ -10,12 +10,12 @@ CSA プロトコルで対局する将棋サーバーです。
 ## Docker で実行する
 
 ```sh
-docker build -t tabia-shogi-server .
+docker build -t shogi-tabia .
 docker run --rm -p 4081:4081 -p 8080:8080 \
   -v "$PWD/config:/etc/tabia:ro" \
   -v "$PWD/records:/var/tabia/records" \
   -v "$PWD/var:/var/tabia/db" \
-  tabia-shogi-server
+  shogi-tabia
 ```
 
 イメージが `EXPOSE` しているポートは 2 つです。4081 が CSA の待ち受け、8080 がブラウザ向けの HTTP です。どちらも設定ファイルの既定値で、`EXPOSE` はそれに合わせてあります。サーバーは HTTP でも常に待ち受けます (止める設定はありません)。ただし待ち受けの既定はループバック (`127.0.0.1`) なので、コンテナの外から見えるようにするには `[web]` に `host = "0.0.0.0"` を書きます。HTTP は平文です。TLS を張る場合はリバースプロキシで終端してください (CSA 側の `[csa.tls]` とは別の話です)。
@@ -46,10 +46,10 @@ cargo build --release
 ### 起動
 
 ```sh
-target/release/tabia-shogi-server config.toml
+target/release/shogi-tabia config.toml
 ```
 
-引数は設定ファイルのパス 1 個だけで、既定値はありません。引数がないときも 2 個以上あるときも `usage: tabia-shogi-server <config.toml>` を表示して終了します。Docker イメージの `/etc/tabia/config.toml` はイメージがそのパスをコマンドとして渡しているだけで、サーバー自体が既定のパスを持っているわけではありません。ログは既定で info レベル、`RUST_LOG` で変更できます。
+引数は設定ファイルのパス 1 個だけで、既定値はありません。引数がないときも 2 個以上あるときも `usage: shogi-tabia <config.toml>` を表示して終了します。Docker イメージの `/etc/tabia/config.toml` はイメージがそのパスをコマンドとして渡しているだけで、サーバー自体が既定のパスを持っているわけではありません。ログは既定で info レベル、`RUST_LOG` で変更できます。
 
 ### 最小の設定ファイル
 

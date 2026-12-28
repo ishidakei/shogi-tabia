@@ -40,9 +40,9 @@ mod common;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use tabia_shogi_server::auth::token;
-use tabia_shogi_server::storage::{Backups, Database, GameRow, token_key};
-use tabia_shogi_server::{Running, Startup, run};
+use shogi_tabia::auth::token;
+use shogi_tabia::storage::{Backups, Database, GameRow, token_key};
+use shogi_tabia::{Running, Startup, run};
 
 use common::{
     Game, PATIENCE, PROMPT_SCHEDULE, Records, WEB_TABLE, row_for, rows, seated, start_game,
@@ -433,8 +433,7 @@ struct TempFile(PathBuf);
 impl TempFile {
     /// Writes `contents` to `name` in the temp area.
     fn holding(name: &str, contents: &str) -> Self {
-        let path =
-            std::env::temp_dir().join(format!("tabia-shogi-server-{}-{name}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("shogi-tabia-{}-{name}", std::process::id()));
         std::fs::write(&path, contents).expect("the temp area is writable");
 
         Self(path)

@@ -17,7 +17,7 @@ use std::time::Duration;
 use tokio::time::sleep;
 use tracing_subscriber::fmt::MakeWriter;
 
-use tabia_shogi_server::storage::{Backups, Database};
+use shogi_tabia::storage::{Backups, Database};
 
 use common::{HIRATE, PATIENCE, Records, config_text, one_game, row_for, rows, start, start_game};
 

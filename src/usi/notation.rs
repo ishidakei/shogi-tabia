@@ -39,8 +39,8 @@ pub struct IllegibleMove {
 /// `game::legality`'s question.
 ///
 /// ```
-/// use tabia_shogi_server::game::Move;
-/// use tabia_shogi_server::usi::parse_move;
+/// use shogi_tabia::game::Move;
+/// use shogi_tabia::usi::parse_move;
 ///
 /// assert!(matches!(parse_move("7g7f"), Some(Move::Board { promote: false, .. })));
 /// assert!(matches!(parse_move("8h2b+"), Some(Move::Board { promote: true, .. })));
@@ -101,7 +101,7 @@ pub fn render_move(mv: Move) -> String {
 /// are: the position it is asked to think about is the position on the board.
 ///
 /// ```
-/// use tabia_shogi_server::usi::{parse_move, position_line};
+/// use shogi_tabia::usi::{parse_move, position_line};
 ///
 /// let played = ["7g7f", "3c3d"].map(|token| parse_move(token).expect("legible"));
 /// assert_eq!(position_line(&[]), "position startpos");

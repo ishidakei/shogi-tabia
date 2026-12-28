@@ -164,7 +164,7 @@ async fn an_open_instance_serves_no_sign_in_and_everything_else_as_before() {
     // And the spectator pages, which an `open` instance serves in full.
     let listing = fetch(web, "/").await;
     assert_eq!(listing.status, 200);
-    listing.assert_contains("tabia-shogi-server");
+    listing.assert_contains("shogi-tabia");
     for path in ["/participants", "/ratings", "/ratings/recent"] {
         assert_eq!(fetch(web, path).await.status, 200, "{path}");
     }

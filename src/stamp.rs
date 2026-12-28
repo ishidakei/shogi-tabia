@@ -73,7 +73,7 @@ pub fn rfc3339(at: SystemTime) -> String {
 ///
 /// ```
 /// use std::time::{Duration, UNIX_EPOCH};
-/// use tabia_shogi_server::stamp::{compact, rfc3339};
+/// use shogi_tabia::stamp::{compact, rfc3339};
 ///
 /// let at = UNIX_EPOCH + Duration::from_secs(1_787_142_896);
 /// assert_eq!(compact(at), "20260819T123456Z");

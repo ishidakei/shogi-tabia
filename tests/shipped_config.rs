@@ -11,10 +11,10 @@ mod common;
 use std::fs;
 use std::path::Path;
 
-use tabia_shogi_server::csa::position_block;
-use tabia_shogi_server::game::{Position, StartSpec};
-use tabia_shogi_server::storage::Collection;
-use tabia_shogi_server::{Startup, run};
+use shogi_tabia::csa::position_block;
+use shogi_tabia::game::{Position, StartSpec};
+use shogi_tabia::storage::Collection;
+use shogi_tabia::{Startup, run};
 
 use common::interop::{config_of, config_text_of};
 use common::log::{logged_since, logged_so_far};
@@ -90,7 +90,7 @@ async fn the_denryu_sen_main_event_starts_from_hirate_with_the_four_king_moves()
         text.contains(SHIPPED_LISTEN),
         "{DENRYU_SEN} no longer names {SHIPPED_LISTEN}",
     );
-    let config = tabia_shogi_server::config::Config::parse(&format!(
+    let config = shogi_tabia::config::Config::parse(&format!(
         "{}{WEB_TABLE}",
         text.replace(SHIPPED_LISTEN, EPHEMERAL_LISTEN)
     ))

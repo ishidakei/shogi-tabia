@@ -17,7 +17,7 @@ use std::sync::OnceLock;
 
 use proptest::prelude::*;
 
-use tabia_shogi_server::game::{Color, HandKind, Move, PieceKind, Position, Square, apply_move};
+use shogi_tabia::game::{Color, HandKind, Move, PieceKind, Position, Square, apply_move};
 
 /// The proptest configuration every suite runs under.
 ///

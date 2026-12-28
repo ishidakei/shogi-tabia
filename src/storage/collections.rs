@@ -986,10 +986,7 @@ mod tests {
 
     /// A path in the temp directory that no other test writes to.
     fn temp_path(name: &str) -> PathBuf {
-        std::env::temp_dir().join(format!(
-            "tabia-shogi-server-{}-{name}.txt",
-            std::process::id()
-        ))
+        std::env::temp_dir().join(format!("shogi-tabia-{}-{name}.txt", std::process::id()))
     }
 
     #[cfg_attr(miri, ignore)]

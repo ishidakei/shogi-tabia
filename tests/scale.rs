@@ -78,14 +78,14 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use tokio::task::JoinSet;
 
-use tabia_shogi_server::config::{self, Config};
-use tabia_shogi_server::csa::{GameSummary, TimeSettings, TimeUnit, game_summary};
-use tabia_shogi_server::game::{
+use shogi_tabia::config::{self, Config};
+use shogi_tabia::csa::{GameSummary, TimeSettings, TimeUnit, game_summary};
+use shogi_tabia::game::{
     Color, Hand, HandKind, Move, Position, PositionKey, Square, StartSpec, apply_move, in_check,
 };
-use tabia_shogi_server::session::clock::{effective_setup, setup_t_values};
-use tabia_shogi_server::stamp::rfc3339;
-use tabia_shogi_server::storage::Collection;
+use shogi_tabia::session::clock::{effective_setup, setup_t_values};
+use shogi_tabia::stamp::rfc3339;
+use shogi_tabia::storage::Collection;
 
 use common::{Client, Distribution, Records, WEB_TABLE, start, storage_lines, temp_path};
 

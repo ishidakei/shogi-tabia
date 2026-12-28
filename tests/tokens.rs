@@ -16,8 +16,8 @@ mod common;
 
 use std::path::Path;
 
-use tabia_shogi_server::auth::{Token, token};
-use tabia_shogi_server::storage::{Caps, Database, TokenId, Tokens};
+use shogi_tabia::auth::{Token, token};
+use shogi_tabia::storage::{Caps, Database, TokenId, Tokens};
 
 use common::{
     Client, OAUTH_TABLE, PROMPT_SCHEDULE, Records, WEB_TABLE, start_with_sso, storage_lines,

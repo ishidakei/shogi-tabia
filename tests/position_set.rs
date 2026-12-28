@@ -23,8 +23,8 @@ mod common;
 
 use std::path::{Path, PathBuf};
 
-use tabia_shogi_server::storage::StartCategory;
-use tabia_shogi_server::{Running, Startup, run};
+use shogi_tabia::storage::StartCategory;
+use shogi_tabia::{Running, Startup, run};
 
 use common::{
     Game, PROMPT_SCHEDULE, Records, WEB_TABLE, row_for, rows, seated, start_game, storage_lines,
@@ -179,8 +179,7 @@ impl TempFile {
     /// The process id separates concurrent runs, and the names this binary
     /// passes are distinct from each other.
     fn holding(name: &str, contents: &str) -> Self {
-        let path =
-            std::env::temp_dir().join(format!("tabia-shogi-server-{}-{name}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("shogi-tabia-{}-{name}", std::process::id()));
         std::fs::write(&path, contents).expect("the temp area is writable");
 
         Self(path)

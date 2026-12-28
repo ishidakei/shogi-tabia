@@ -33,7 +33,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 ///
 /// ```
 /// use std::time::{Duration, UNIX_EPOCH};
-/// use tabia_shogi_server::config::timestamp::parse;
+/// use shogi_tabia::config::timestamp::parse;
 ///
 /// // The same moment, written in two offsets.
 /// let utc = parse("2026-11-14T00:00:00Z").expect("a valid timestamp");

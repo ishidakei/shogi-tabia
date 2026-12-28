@@ -34,8 +34,8 @@ use super::model::{AuthMode, Config, Limit};
 /// # Examples
 ///
 /// ```
-/// use tabia_shogi_server::config::{Config, validate};
-/// use tabia_shogi_server::game::StartSpec;
+/// use shogi_tabia::config::{Config, validate};
+/// use shogi_tabia::game::StartSpec;
 ///
 /// let config = Config::parse(
 ///     r#"
@@ -95,7 +95,7 @@ where
 /// # Examples
 ///
 /// ```
-/// use tabia_shogi_server::config::{Config, warnings};
+/// use shogi_tabia::config::{Config, warnings};
 /// # let text = r#"
 /// # auth_mode = "open"
 /// # positions = "positions.txt"

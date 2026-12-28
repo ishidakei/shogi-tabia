@@ -13,8 +13,8 @@ use std::time::Duration;
 
 use tokio::time::timeout;
 
-use tabia_shogi_server::csa::WrittenMove;
-use tabia_shogi_server::game::{Position, apply_move};
+use shogi_tabia::csa::WrittenMove;
+use shogi_tabia::game::{Position, apply_move};
 
 use common::{
     HIRATE, PROMPT_SCHEDULE, Records, Summary, WEB_TABLE, config_text, one_game, seated, start,

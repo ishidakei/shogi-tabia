@@ -496,8 +496,8 @@ RUN cargo build --release --locked
 
 FROM debian:bookworm-slim
 COPY --from=builder \\
-    /build/target/release/tabia-shogi-server \\
-    /usr/local/bin/tabia-shogi-server
+    /build/target/release/shogi-tabia \\
+    /usr/local/bin/shogi-tabia
 ";
     let sources = builder_copy_sources(dockerfile);
 
@@ -524,7 +524,7 @@ fn a_declared_target_resolves_to_the_file_cargo_would_look_for() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let manifest = "\
 [package]
-name = \"tabia-shogi-server\"
+name = \"shogi-tabia\"
 
 [[test]]
 name = \"panic_containment\"
@@ -533,7 +533,7 @@ name = \"panic_containment\"
 name = \"anything\"
 path = \"tests/panic_containment.rs\"
 ";
-    let declared = declared_targets(manifest, "tabia-shogi-server", root);
+    let declared = declared_targets(manifest, "shogi-tabia", root);
 
     let paths: Vec<&str> = declared.iter().map(|target| target.path.as_str()).collect();
     assert_eq!(

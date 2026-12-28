@@ -70,7 +70,7 @@ pub struct Commented<'a> {
 /// shogi-server also made it.
 ///
 /// ```
-/// # use tabia_shogi_server::csa::{Commented, split_comment};
+/// # use shogi_tabia::csa::{Commented, split_comment};
 /// assert_eq!(
 ///     split_comment("+2726FU,'* 56 -8384FU"),
 ///     Commented { command: "+2726FU", comment: Some("'* 56 -8384FU") },

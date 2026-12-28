@@ -18,9 +18,9 @@ use common::{HIRATE, PATIENCE, Records, WEB_TABLE, config_text, fetch, one_game,
 
 use std::time::Duration;
 
-use tabia_shogi_server::config::Config;
-use tabia_shogi_server::storage::Collection;
-use tabia_shogi_server::{Startup, run};
+use shogi_tabia::config::Config;
+use shogi_tabia::storage::Collection;
+use shogi_tabia::{Startup, run};
 use tokio::time::sleep;
 
 /// A collection of one buoy entry with a setup sequence, so that a live page has

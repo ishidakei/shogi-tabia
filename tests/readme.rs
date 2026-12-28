@@ -19,9 +19,9 @@ mod common;
 use std::fs;
 use std::path::PathBuf;
 
-use tabia_shogi_server::Startup;
-use tabia_shogi_server::config::{Config, validate};
-use tabia_shogi_server::storage::Collection;
+use shogi_tabia::Startup;
+use shogi_tabia::config::{Config, validate};
+use shogi_tabia::storage::Collection;
 
 /// The file under test.
 const README: &str = "README.md";
@@ -88,7 +88,7 @@ fn the_quick_start_configuration_parses() {
 
     // The three facts the surrounding prose states about it: open auth, a
     // plaintext listener, and the position collection beside it.
-    assert_eq!(config.auth_mode, tabia_shogi_server::config::AuthMode::Open);
+    assert_eq!(config.auth_mode, shogi_tabia::config::AuthMode::Open);
     assert_eq!(config.csa.tls, None);
     assert_eq!(
         config.positions,

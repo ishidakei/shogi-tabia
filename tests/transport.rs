@@ -27,9 +27,9 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 use tokio::time::timeout;
 
-use tabia_shogi_server::config::Config;
-use tabia_shogi_server::storage::Collection;
-use tabia_shogi_server::{Startup, run};
+use shogi_tabia::config::Config;
+use shogi_tabia::storage::Collection;
+use shogi_tabia::{Startup, run};
 
 use common::{Game, HIRATE, PATIENCE, TestTls, Wire, config_text, one_game_over, start};
 
@@ -176,7 +176,7 @@ mod inspection {
     use tokio::net::TcpStream;
     use tokio::time::{Instant, sleep};
 
-    use tabia_shogi_server::Running;
+    use shogi_tabia::Running;
 
     use super::common::{
         Client, HIRATE, PATIENCE, TestTls, Wire, config_text, seated_over, start, start_game,

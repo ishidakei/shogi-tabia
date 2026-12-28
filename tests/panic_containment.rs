@@ -5,7 +5,7 @@
 //! runtime keeps serving.
 //!
 //! Nothing else in this server panics on purpose, so
-//! [`fault`](tabia_shogi_server::fault) is what does, and this is its only
+//! [`fault`](shogi_tabia::fault) is what does, and this is its only
 //! caller. It is behind the `fault-injection` feature — off by default, named in
 //! this test's `required-features`, and compiled into no release build.
 //! `every_injection_point_is_gated` reads the source back to check the gate has
@@ -29,7 +29,7 @@
 //! no row: nothing survived the task to write one from.
 //!
 //! The third row is what the catch-panic layer in
-//! [`web::panics`](tabia_shogi_server::web::panics) turns a panicking handler
+//! [`web::panics`](shogi_tabia::web::panics) turns a panicking handler
 //! into; a connection closed with no byte on it and nothing logged is the shape
 //! that must not happen.
 //!
@@ -47,9 +47,9 @@ use std::time::Duration;
 use tokio::time::sleep;
 use tracing_subscriber::fmt::MakeWriter;
 
-use tabia_shogi_server::fault::{Fault, arm};
-use tabia_shogi_server::game::Color;
-use tabia_shogi_server::storage::{Backups, Database, Winner, backup};
+use shogi_tabia::fault::{Fault, arm};
+use shogi_tabia::game::Color;
+use shogi_tabia::storage::{Backups, Database, Winner, backup};
 
 use common::{
     Client, Game, HIRATE, Heard, PATIENCE, Records, config_text, fetch, fetch_raw, one_game,

@@ -1027,11 +1027,7 @@ mod tests {
         let answer = harness.get("/").await;
 
         assert_eq!(answer.status, StatusCode::OK);
-        assert!(
-            answer.body.contains("tabia-shogi-server"),
-            "{}",
-            answer.body
-        );
+        assert!(answer.body.contains("shogi-tabia"), "{}", answer.body);
     }
 
     #[cfg_attr(miri, ignore)]

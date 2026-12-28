@@ -92,7 +92,7 @@ use tracing::span::{Attributes, Id, Record};
 use tracing::subscriber::Interest;
 use tracing::{Event, Metadata, Subscriber};
 
-use tabia_shogi_server::storage::Database;
+use shogi_tabia::storage::Database;
 
 use common::{
     Client, Distribution, HIRATE, PROMPT_SCHEDULE, Records, fetch_within, start, storage_lines,

@@ -1,11 +1,11 @@
-# tabia-shogi-server, built to a slim non-root runtime image.
+# shogi-tabia, built to a slim non-root runtime image.
 #
 # Nothing about a deployment is baked in: no configuration, no position
 # collection, no certificate, no key. The image is the same for every
 # deployment, and the files mounted over /etc/tabia are the deployment.
 #
-#   docker build -t tabia-shogi-server .
-#   docker run --rm -p 4081:4081 -v "$PWD/config:/etc/tabia:ro" tabia-shogi-server
+#   docker build -t shogi-tabia .
+#   docker run --rm -p 4081:4081 -v "$PWD/config:/etc/tabia:ro" shogi-tabia
 
 # ---------------------------------------------------------------------------
 # Builder
@@ -85,8 +85,8 @@ RUN groupadd --system --gid 10001 tabia \
         --shell /usr/sbin/nologin tabia
 
 COPY --from=builder \
-    /build/target/release/tabia-shogi-server \
-    /usr/local/bin/tabia-shogi-server
+    /build/target/release/shogi-tabia \
+    /usr/local/bin/shogi-tabia
 
 # The conventional mount point, present and empty in the image. A deployment
 # that forgot its mount then fails on the missing configuration file, naming it,
@@ -105,8 +105,8 @@ EXPOSE 4081
 EXPOSE 8080
 
 # The binary takes exactly one argument, the configuration path
-# (`usage: tabia-shogi-server <config.toml>`), so the default command names the
+# (`usage: shogi-tabia <config.toml>`), so the default command names the
 # conventional mount point. An operator who mounts elsewhere passes that path as
 # the command instead.
-ENTRYPOINT ["/usr/local/bin/tabia-shogi-server"]
+ENTRYPOINT ["/usr/local/bin/shogi-tabia"]
 CMD ["/etc/tabia/config.toml"]

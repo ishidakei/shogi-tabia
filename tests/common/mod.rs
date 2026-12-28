@@ -29,9 +29,9 @@ use tokio_rustls::TlsConnector;
 use tokio_rustls::rustls::pki_types::ServerName;
 use tokio_rustls::rustls::{ClientConfig, RootCertStore};
 
-use tabia_shogi_server::config::Config;
-use tabia_shogi_server::storage::{Collection, Database, GameRow, sidecar};
-use tabia_shogi_server::{Running, Startup, run};
+use shogi_tabia::config::Config;
+use shogi_tabia::storage::{Collection, Database, GameRow, sidecar};
+use shogi_tabia::{Running, Startup, run};
 
 /// How long a test waits for a line before calling the server broken.
 ///
@@ -562,7 +562,7 @@ pub fn temp_path(name: &str) -> PathBuf {
     });
 
     std::env::temp_dir().join(format!(
-        "tabia-shogi-server-{}-{started}-{unique}-{name}",
+        "shogi-tabia-{}-{started}-{unique}-{name}",
         std::process::id()
     ))
 }

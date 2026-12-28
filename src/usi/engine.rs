@@ -145,8 +145,8 @@ pub struct Clock {
 /// Never `go ponder`, and never `go infinite`.
 ///
 /// ```
-/// use tabia_shogi_server::usi::{Clock, go_line};
-/// use tabia_shogi_server::usi::engine::Term;
+/// use shogi_tabia::usi::{Clock, go_line};
+/// use shogi_tabia::usi::engine::Term;
 ///
 /// let clock = Clock { black: 60_000, white: 45_000, term: Term::Byoyomi(10_000) };
 /// assert_eq!(go_line(&clock), "go btime 60000 wtime 45000 byoyomi 10000");

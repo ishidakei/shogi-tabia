@@ -27,8 +27,8 @@ use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use tabia_shogi_server::Running;
-use tabia_shogi_server::storage::Winner;
+use shogi_tabia::Running;
+use shogi_tabia::storage::Winner;
 
 use common::{
     Client, HIRATE, Records, Summary, config_text_with_schedule, row_for, start, temp_path,

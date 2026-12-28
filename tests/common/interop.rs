@@ -6,9 +6,9 @@
 
 use std::fs;
 
-use tabia_shogi_server::config::Config;
-use tabia_shogi_server::game::StartSpec;
-use tabia_shogi_server::storage::Collection;
+use shogi_tabia::config::Config;
+use shogi_tabia::game::StartSpec;
+use shogi_tabia::storage::Collection;
 
 /// The committed collection the check is run from.
 pub const COLLECTION: &str = "assets/positions/interop.txt";

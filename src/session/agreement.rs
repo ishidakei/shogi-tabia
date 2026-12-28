@@ -131,7 +131,7 @@ impl Agreement {
 ///
 /// ```
 /// # use std::time::Duration;
-/// # use tabia_shogi_server::session::agreement::{AGREEMENT_TIMEOUT, expired};
+/// # use shogi_tabia::session::agreement::{AGREEMENT_TIMEOUT, expired};
 /// assert!(!expired(AGREEMENT_TIMEOUT, AGREEMENT_TIMEOUT));
 /// assert!(expired(Duration::from_secs(121), AGREEMENT_TIMEOUT));
 /// ```

@@ -12,17 +12,17 @@
 //! inside one process. What the signal triggers is the library's own
 //! [`Running::shutdown`].
 //!
-//! [`Running::shutdown`]: tabia_shogi_server::Running::shutdown
+//! [`Running::shutdown`]: shogi_tabia::Running::shutdown
 
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use tabia_shogi_server::{Startup, run};
+use shogi_tabia::{Startup, run};
 use tokio::signal::unix::{Signal, SignalKind, signal};
 use tracing_subscriber::EnvFilter;
 
 /// The one argument, as the usage line spells it.
-const USAGE: &str = "usage: tabia-shogi-server <config.toml>";
+const USAGE: &str = "usage: shogi-tabia <config.toml>";
 
 fn main() -> ExitCode {
     // Informative by default, and `RUST_LOG` overrides.
@@ -39,7 +39,7 @@ fn main() -> ExitCode {
     // a variable naming no fault stops the server ahead of anything it could
     // half-do.
     #[cfg(feature = "fault-injection")]
-    std::mem::forget(tabia_shogi_server::fault::arm_from_environment());
+    std::mem::forget(shogi_tabia::fault::arm_from_environment());
 
     let Some(path) = config_path() else {
         eprintln!("{USAGE}");

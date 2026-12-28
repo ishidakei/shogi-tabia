@@ -19,8 +19,8 @@ use std::time::Duration;
 use tokio::time::sleep;
 use tracing_subscriber::fmt::MakeWriter;
 
-use tabia_shogi_server::auth::token;
-use tabia_shogi_server::storage::{
+use shogi_tabia::auth::token;
+use shogi_tabia::storage::{
     Database, GameRow, StartCategory, TimeCategory, Winner, sidecar, token_key,
 };
 

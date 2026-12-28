@@ -37,7 +37,7 @@ pub const EXCHANGE_TIMEOUT: Duration = Duration::from_secs(10);
 /// What this server calls itself to github.com.
 ///
 /// GitHub's API requires a `User-Agent` and answers `403` without one.
-const USER_AGENT: &str = concat!("tabia-shogi-server/", env!("CARGO_PKG_VERSION"));
+const USER_AGENT: &str = concat!("shogi-tabia/", env!("CARGO_PKG_VERSION"));
 
 /// The three URLs one OAuth app is reached through.
 ///

@@ -25,12 +25,12 @@ use std::collections::HashSet;
 
 use proptest::prelude::*;
 
-use strategies::{config, legal_moves, material, moves, positions, walks};
-use tabia_shogi_server::csa::WrittenMove;
-use tabia_shogi_server::game::{
+use shogi_tabia::csa::WrittenMove;
+use shogi_tabia::game::{
     Color, HandKind, Move, Position, PositionKey, RepetitionState, Square, StartSpec, apply_move,
     in_check, repetition,
 };
+use strategies::{config, legal_moves, material, moves, positions, walks};
 
 proptest! {
     #![proptest_config(config(1024))]

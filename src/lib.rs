@@ -1,4 +1,4 @@
-//! tabia-shogi-server: a shogi game server speaking the CSA protocol.
+//! shogi-tabia: a shogi game server speaking the CSA protocol.
 //!
 //! The binary in `src/main.rs` is a thin shell over this library, so that
 //! integration tests in `tests/` link against the same code the server runs.
@@ -774,7 +774,7 @@ roundup = false
 
     /// A path in the temp directory that no other test writes to.
     fn temp_path(name: &str) -> PathBuf {
-        std::env::temp_dir().join(format!("tabia-shogi-server-{}-{name}", std::process::id()))
+        std::env::temp_dir().join(format!("shogi-tabia-{}-{name}", std::process::id()))
     }
 
     /// Everything a started configuration leaves in the temp area: the record

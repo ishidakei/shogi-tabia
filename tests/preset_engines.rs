@@ -29,7 +29,7 @@ mod common;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use tabia_shogi_server::storage::Winner;
+use shogi_tabia::storage::Winner;
 
 use common::{
     Client, HIRATE, Heard, Records, config_text_with_schedule, row_for, start, temp_path,

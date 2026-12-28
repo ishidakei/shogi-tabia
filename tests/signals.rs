@@ -28,7 +28,7 @@ use std::process::{Child, Command, ExitStatus, Stdio};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use tabia_shogi_server::{Startup, run};
+use shogi_tabia::{Startup, run};
 
 use common::{PROMPT_SCHEDULE, Records, WEB_TABLE, storage_lines};
 
@@ -181,7 +181,7 @@ impl Spawned {
     /// Only the standard output is taken; the standard error, where a startup
     /// failure is printed, is left to the test harness.
     fn over(config: &Path) -> Self {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_tabia-shogi-server"))
+        let mut child = Command::new(env!("CARGO_BIN_EXE_shogi-tabia"))
             .arg(config)
             .stdout(Stdio::piped())
             .spawn()
@@ -326,8 +326,7 @@ struct TempFile(PathBuf);
 impl TempFile {
     /// Writes `contents` to `name` in the temp area.
     fn holding(name: &str, contents: &str) -> Self {
-        let path =
-            std::env::temp_dir().join(format!("tabia-shogi-server-{}-{name}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("shogi-tabia-{}-{name}", std::process::id()));
         std::fs::write(&path, contents).expect("the temp area is writable");
 
         Self(path)

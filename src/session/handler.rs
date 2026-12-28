@@ -298,8 +298,8 @@ impl SessionState {
     /// this bumps only for a line that did not parse.
     ///
     /// ```
-    /// # use tabia_shogi_server::csa::Command;
-    /// # use tabia_shogi_server::session::handler::{Disposition, GameCommand, SessionState};
+    /// # use shogi_tabia::csa::Command;
+    /// # use shogi_tabia::session::handler::{Disposition, GameCommand, SessionState};
     /// let mut malformed = 0;
     ///
     /// // A resignation means something only while a game is running.
@@ -373,7 +373,7 @@ impl SessionState {
     /// state has to answer this question rather than inherit an answer.
     ///
     /// ```
-    /// # use tabia_shogi_server::session::handler::SessionState;
+    /// # use shogi_tabia::session::handler::SessionState;
     /// assert!(SessionState::Playing.in_a_game());
     /// assert!(!SessionState::Waiting.in_a_game());
     /// ```
@@ -412,7 +412,7 @@ impl SessionState {
     /// quietly stayed put would hide a protocol bug.
     ///
     /// ```
-    /// # use tabia_shogi_server::session::handler::{Edge, SessionState};
+    /// # use shogi_tabia::session::handler::{Edge, SessionState};
     /// let waiting = SessionState::Connected.after(Edge::LoginAccepted);
     /// assert_eq!(waiting, Some(SessionState::Waiting));
     ///
@@ -451,8 +451,8 @@ impl SessionState {
 /// summary's `Your_Turn` has fixed its side.
 ///
 /// ```
-/// # use tabia_shogi_server::game::{Color, Outcome};
-/// # use tabia_shogi_server::session::handler::{DisconnectAnswer, SessionState, on_disconnect};
+/// # use shogi_tabia::game::{Color, Outcome};
+/// # use shogi_tabia::session::handler::{DisconnectAnswer, SessionState, on_disconnect};
 /// assert_eq!(
 ///     on_disconnect(SessionState::Playing, Color::White),
 ///     DisconnectAnswer::CensorGame {

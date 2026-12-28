@@ -736,7 +736,7 @@ fn shuffle(order: &mut [usize], rng: &mut impl Rng) {
 /// ```
 ///
 /// ```
-/// # use tabia_shogi_server::session::matchmaker::mint_game_id;
+/// # use shogi_tabia::session::matchmaker::mint_game_id;
 /// assert_eq!(mint_game_id("20260813", 1, 3), "20260813-tabia-1-3");
 /// ```
 ///
@@ -760,7 +760,7 @@ pub fn mint_game_id(date: &str, round: u64, seq: usize) -> String {
 /// how a query comes to select nothing after the format changes.
 ///
 /// ```
-/// # use tabia_shogi_server::session::matchmaker::{game_id_prefix, mint_game_id};
+/// # use shogi_tabia::session::matchmaker::{game_id_prefix, mint_game_id};
 /// assert!(mint_game_id("20260813", 1, 3).starts_with(&game_id_prefix("20260813")));
 /// ```
 pub fn game_id_prefix(date: &str) -> String {
@@ -777,7 +777,7 @@ pub fn game_id_prefix(date: &str) -> String {
 /// raise a counter.
 ///
 /// ```
-/// # use tabia_shogi_server::session::matchmaker::{mint_game_id, round_of};
+/// # use shogi_tabia::session::matchmaker::{mint_game_id, round_of};
 /// assert_eq!(round_of(&mint_game_id("20260813", 7, 2), "20260813"), Some(7));
 /// assert_eq!(round_of("20260813-tabia-7-2", "20260814"), None);
 /// ```

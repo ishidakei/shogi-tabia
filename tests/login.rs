@@ -90,7 +90,7 @@ async fn repeated_malformed_lines_close_the_connection_and_commands_do_not_count
 }
 
 /// Two logged-in clients, paired and playing, returned as `(black, white)`.
-async fn paired(server: &tabia_shogi_server::Running) -> (Client, Client) {
+async fn paired(server: &shogi_tabia::Running) -> (Client, Client) {
     let mut first = Client::connect(server.local_addr()).await;
     first.login("black-engine", "black-token").await;
     let mut second = Client::connect(server.local_addr()).await;

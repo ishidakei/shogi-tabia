@@ -19,8 +19,8 @@ mod common;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use tabia_shogi_server::auth::token;
-use tabia_shogi_server::storage::{
+use shogi_tabia::auth::token;
+use shogi_tabia::storage::{
     Database, Designations, GameRow, StartCategory, TimeCategory, Winner, token_key,
 };
 use tokio::time::sleep;
@@ -135,14 +135,14 @@ async fn file(path: &Path, prefix: &str, count: usize) {
 /// This moment, in the column's convention — so a filed game is a fresh game
 /// whenever the test runs.
 fn now() -> String {
-    tabia_shogi_server::stamp::rfc3339(std::time::SystemTime::now())
+    shogi_tabia::stamp::rfc3339(std::time::SystemTime::now())
 }
 
 /// Fetches `path` until its body contains `expected`, or gives up.
 ///
 /// Polling rather than sleeping for the cadence: what is asserted is that the
 /// page changes without anybody asking it to, not how long that took.
-async fn until(server: &tabia_shogi_server::Running, path: &str, expected: &str) -> common::Page {
+async fn until(server: &shogi_tabia::Running, path: &str, expected: &str) -> common::Page {
     let web = server.web_addr();
     let deadline = tokio::time::Instant::now() + PATIENCE;
 

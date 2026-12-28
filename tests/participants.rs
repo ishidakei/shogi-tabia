@@ -16,8 +16,8 @@ mod common;
 use std::path::Path;
 use std::time::Duration;
 
-use tabia_shogi_server::auth::{Token, token};
-use tabia_shogi_server::storage::{Accounts, Caps, Database, Tokens, Visibility, token_key};
+use shogi_tabia::auth::{Token, token};
+use shogi_tabia::storage::{Accounts, Caps, Database, Tokens, Visibility, token_key};
 use tokio::time::sleep;
 
 use common::{

@@ -29,13 +29,13 @@ use proptest::prelude::*;
 use proptest::test_runner::TestCaseResult;
 use tokio::runtime::{Builder, Runtime};
 
-use strategies::{colors, config, piece_kinds, squares, walks};
-use tabia_shogi_server::csa::{
+use shogi_tabia::csa::{
     Command, Commented, LineReader, LineWriter, MAX_LINE_LEN, MoveEcho, ParseError, Response,
     Unparsed, WrittenMove, game_summary, split_comment,
 };
-use tabia_shogi_server::csa::{GameSummary, TimeSettings, TimeUnit};
-use tabia_shogi_server::game::{Color, StartSpec};
+use shogi_tabia::csa::{GameSummary, TimeSettings, TimeUnit};
+use shogi_tabia::game::{Color, StartSpec};
+use strategies::{colors, config, piece_kinds, squares, walks};
 
 // ---------------------------------------------------------------------------
 // Generators
@@ -615,7 +615,7 @@ proptest! {
     /// Every line that does come back is checked against the two guarantees the
     /// classifier above it assumes: within the cap, and carrying no terminator.
     ///
-    /// [`Error`]: tabia_shogi_server::csa::Error
+    /// [`Error`]: shogi_tabia::csa::Error
     #[test]
     #[cfg_attr(miri, ignore)]
     fn framing_survives_arbitrary_bytes(bytes in prop::collection::vec(any::<u8>(), 0..600)) {
