@@ -428,6 +428,42 @@ preset_engine_tokens = [
 
 空の配列 (既定) はプリセットエンジンなしという意味です。`token` はクライアントが実際に提示できるトークンでなければならず (空でない、空白を除く印字可能 ASCII、64 文字以内、`'` を含まない)、重複も許されません。`command` は空文字列の要素を持てません。上の表で「書けない」となっているキーを書いた場合と、`protocol = "usi"` に必要なキーを書かなかった場合も同じです。満たさない要素があると、その要素が何番目かとどのキーの話かを示して起動に失敗します。トークンそのものはログに出ません。
 
+##### 例: 技巧 2 を基準のエンジンにする
+
+floodgate では、技巧 2 (Gikou 2) を 1 スレッドで動かしたエンジンが `gikou2_1c` という名前で常駐し、レート 3300 の基準になっています。同じエンジンをこのサーバーのプリセットにする手順です。技巧は GPL v3 のソフトウェアで、このサーバーには含まれていません。SSE 4.2 に対応した CPU、`git`、`make`、`g++` が要ります。
+
+1. ソースからビルドします。Linux 用のバイナリは配布されていません。`sed` の行は合法手のない局面で空の配列を合計しないようにする修正です。新しい g++ (15.2 で確認) では、この修正がないと対局中に異常終了します。
+
+   ```sh
+   git clone --branch v2.0.2 https://github.com/gikou-official/Gikou
+   cd Gikou
+   sed -i 's/^\( *\)std::valarray<double> temp = std::exp(x - x.max());/\1if (x.size() == 0) return x;\n&/' src/move_probability.cc
+   make release
+   install -D bin/release /opt/gikou/gikou
+   ```
+
+2. データファイルを `/opt/gikou` に置きます。必要なのは `params.bin` (評価関数、259336912 バイト)、`probability.bin` (指し手の確率、21161152 バイト)、`progress.bin` (進行度、683640 バイト)、`book.bin` (定跡、44497824 バイト) の 4 つです。ソースのリポジトリには入っていないので、[技巧のリリースページ](https://github.com/gikou-official/Gikou/releases)にある v2.0.2 の Windows 用アーカイブ (`gikou2_win.zip`) から取り出します。
+
+3. 4 つとも読めることを確かめます。技巧はファイルがなくても起動し、極端に弱いまま対局します。ファイルを開けなかったことは技巧の標準出力に出るだけで、サーバーのログには残りません。次のコマンドの出力に `Failed` を含む行がなければ、読めています。
+
+   ```sh
+   cd /opt/gikou && printf 'usi\nisready\nquit\n' | ./gikou
+   ```
+
+4. 設定ファイルに登録します。
+
+   ```
+   [matchmaking]
+   preset_engine_tokens = [
+     { token = "gikou-reference-token", protocol = "usi", lifecycle = "resident",
+       command = ["env", "-C", "/opt/gikou", "./gikou"],
+       usi_options = { Threads = 1, USI_Hash = 256, USI_Ponder = false },
+       name = "gikou2_1c", rating = 3300 },
+   ]
+   ```
+
+技巧はデータファイルを作業ディレクトリから読みます。サーバーは作業ディレクトリを変えずにエンジンを起動するので、`env -C` で `/opt/gikou` に移ってから起動します。技巧の `id name` は `Gikou 2 (v2.0.2)` で、空白と括弧が `LOGIN` の規則に合わないため、`name` は省略できません。`Threads` を省略すると、技巧は CPU の論理コアをすべて使います。上の設定で使うメモリは定跡も含めた実測で、起動直後が約 600 MiB、対局中が最大で約 700 MiB です。
+
 ### 局面集
 
 - 設定ファイルとは別のプレーンテキストで、トップレベルの `positions` が指します。1 行 1 エントリ、各行は USI の `position` コマンドです。先頭の `position` キーワードは省略できます。空行は読み飛ばし、CRLF の行末も同じように読みます。
